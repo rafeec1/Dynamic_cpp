@@ -7,13 +7,19 @@ class Matrix {
     private:
         vector<double> values;
         int rows;
-        int columns;
+        int cols;
         
     public:
         //constructor
-        Matrix(int rows, int cols);
+        Matrix(int numRows, int numCols, const vector<double>& allValues);
 
         //getters and setters for values
-        double getValue(int row, int col);
-        void setValue(int row, int col, double value);
+        int getRows();
+        void setRows(int newRows);
+
+        int getCols();
+        void setCols(int newCols);
+
+        vector<double> getValues();
+        void setValues(vector<double> newValues);
 };
