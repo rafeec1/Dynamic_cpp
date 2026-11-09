@@ -1,45 +1,29 @@
-#include <vector>
+#include "Matrix.hpp"
 
-using namespace std;
-
-class Matrix {
-    private:
-        int rows;
-        int cols;
-        vector<double> values;
-    
-    public:
-        Matrix(int numRows, int numCols, const vector<double>& allValues)
-        {
-            rows = numRows;
-            cols = numCols;
-
-            if (allValues.size() != rows * cols) {
-                values = allValues;
-                for (int i = 0; i < rows * cols - allValues.size(); i++) {
-                    values.push_back(0.00);
-                }
-            } else {values = allValues;}
+Matrix::Matrix(int numRows, int numCols, const vector<double>& allValues)
+    : values(allValues), rows(numRows), cols(numCols)
+{
+    if (allValues.size() != rows * cols) {
+        for (int i = 0; i < rows * cols - allValues.size(); i++) {
+            values.push_back(0.00);
         }
+    }
+}
 
-        int getRows() {return rows;}
-        void setRows(int newRows) {rows = newRows;}
+int Matrix::getRows() { return rows; }
+void Matrix::setRows(int newRows) { rows = newRows; }
 
-        int getCols() {return cols;}
-        void setCols(int newCols) {cols = newCols;}
+int Matrix::getCols() { return cols; }
+void Matrix::setCols(int newCols) { cols = newCols; }
 
-        vector<double> getValues() {return values;}
-        void setValues(vector<double> newValues){
-            if (newValues.size() != (rows * cols)){
+vector<double> Matrix::getValues() { return values; }
 
-                values = newValues;
-                for (int i = 0; i < rows * cols - newValues.size(); i++){
-                    values.push_back(0.00);
-                }
-            } else {values = newValues;}
-  
+void Matrix::setValues(vector<double> newValues)
+{
+    values = newValues;
+    if (newValues.size() != rows * cols) {
+        for (int i = 0; i < rows * cols - newValues.size(); i++) {
+            values.push_back(0.00);
         }
-
-
-
-};
+    }
+}
