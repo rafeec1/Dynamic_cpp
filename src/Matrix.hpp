@@ -1,3 +1,4 @@
+#pragma once
 #include <vector>
 
 using namespace std;
@@ -22,4 +23,6 @@ class Matrix {
 
         vector<double> getValues();
         void setValues(vector<double> newValues);
+
+        double at(int i, int j);
 };
