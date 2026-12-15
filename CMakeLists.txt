@@ -1,10 +1,5 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.16)
+project(matmul LANGUAGES CXX)
 
-project(CppMatrix LANGUAGES CXX)
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-add_executable(matrix_benchmark
-    src/main.cpp
-)
+add_executable(matmul src/main.cpp src/Matrix.cpp src/naive.cpp)
+add_executable(naive_benchmark src/naive_benchmark.cpp src/Matrix.cpp src/naive.cpp)
